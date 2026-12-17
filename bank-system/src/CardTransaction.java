@@ -2,43 +2,68 @@ public class CardTransaction implements Transaction {
 
     @Override
     public void deposit(Account account, double amount) throws BankTransactionException {
-        // TODO:
-        // 1. Check that account is a CardAccount
-        // 2. Check that the card is not BLOCKED
-        // 3. Add amount to card balance
+        if (!(account instanceof CardAccount)) {
+            throw new BankTransactionException("This account is not a card");
+        }
+        CardAccount card = (CardAccount) account;
+
+        if (card.getCardStatus() == CardStatus.BLOCKED) {
+            throw new BankTransactionException("Card " + card.getAccountNumber() + " is blocked");
+        }
+
+        card.setBalance(card.getBalance() + amount);
     }
 
     @Override
     public void withdraw(Account account, double amount)
             throws BankTransactionException, InsufficientFundsException {
-        // TODO:
-        // 1. Check that account is a CardAccount
-        // 2. Check that the card is not BLOCKED
-        // 3. Check that balance is enough
-        // 4. Subtract amount from card balance
+        if (!(account instanceof CardAccount)) {
+            throw new BankTransactionException("This account is not a card");
+        }
+        CardAccount card = (CardAccount) account;
+
+        if (card.getCardStatus() == CardStatus.BLOCKED) {
+            throw new BankTransactionException("Card " + card.getAccountNumber() + " is blocked");
+        }
+        if (card.getBalance() < amount) {
+            throw new InsufficientFundsException("Not enough money on card " + card.getAccountNumber());
+        }
+
+        card.setBalance(card.getBalance() - amount);
     }
 
     @Override
     public void transfer(Account fromAccount, Account toAccount, double amount)
             throws BankTransactionException, InsufficientFundsException {
-        // TODO:
-        // 1. Check that both accounts are CardAccount objects
-        // 2. Check that the source card is not BLOCKED
-        // 3. Check that the target card is not BLOCKED
-        // 4. Check that source card balance is enough
-        // 5. Move money from source card to target card
+        if (!(fromAccount instanceof CardAccount) || !(toAccount instanceof CardAccount)) {
+            throw new BankTransactionException("Both accounts must be cards");
+        }
+        CardAccount fromCard = (CardAccount) fromAccount;
+        CardAccount toCard = (CardAccount) toAccount;
+
+        if (fromCard.getCardStatus() == CardStatus.BLOCKED) {
+            throw new BankTransactionException("Card " + fromCard.getAccountNumber() + " is blocked");
+        }
+        if (toCard.getCardStatus() == CardStatus.BLOCKED) {
+            throw new BankTransactionException("Card " + toCard.getAccountNumber() + " is blocked");
+        }
+        if (fromCard.getBalance() < amount) {
+            throw new InsufficientFundsException("Not enough money on card " + fromCard.getAccountNumber());
+        }
+
+        fromCard.setBalance(fromCard.getBalance() - amount);
+        toCard.setBalance(toCard.getBalance() + amount);
     }
 
     @Override
     public double checkBalance(Account account) throws BankTransactionException {
-        // TODO:
-        // 1. Check that account is a CardAccount
-        // 2. Return the card balance
-        return 0;
+        if (!(account instanceof CardAccount)) {
+            throw new BankTransactionException("This account is not a card");
+        }
+        return account.getBalance();
     }
 
     public void blockCard(CardAccount cardAccount) {
-        // TODO:
-        // Change card status to BLOCKED.
+        cardAccount.setCardStatus(CardStatus.BLOCKED);
     }
 }

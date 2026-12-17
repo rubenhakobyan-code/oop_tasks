@@ -36,8 +36,7 @@ public class City {
      * Օրինակ.  City copy = city.copy();  copy.setName("X");  city.getName() -> անփոփոխ
      */
     public City copy() {
-        // TODO CPY-1: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CPY-1: City.copy");
+        return new City(name, population);
     }
 
     @Override

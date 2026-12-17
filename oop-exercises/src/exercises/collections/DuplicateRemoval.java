@@ -1,5 +1,8 @@
 package exercises.collections;
 
+import java.util.Set;
+import java.util.LinkedHashSet;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -28,7 +31,12 @@ public final class DuplicateRemoval {
      * Օրինակ.  removeDuplicates(["b", "a", "b", null, "c", "a"]) -> ["b", "a", "c"]
      */
     public static List<String> removeDuplicates(List<String> items) {
-        // TODO COL-2: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO COL-2: removeDuplicates");
+        Set<String> unique = new LinkedHashSet<>();
+        for (String item : items) {
+            if (item != null) {
+                unique.add(item);
+            }
+        }
+        return new ArrayList<>(unique);
     }
 }

@@ -26,8 +26,7 @@ public class Team {
      * Օրինակ.  team.addPlayer(ani); team.getPlayers().size() -> 1
      */
     public void addPlayer(Player player) {
-        // TODO REL-1: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO REL-1: addPlayer");
+        players.add(player);
     }
 
     /**
@@ -36,8 +35,7 @@ public class Team {
      * Կարևոր. Player օբյեկտը ՉԻ ՈՉՆՉԱՆՈՒՄ. թիմը պարզապես դադարում է նրան պահել։ Խաղացողը շարունակում է ապրել դրսում։
      */
     public boolean removePlayer(Player player) {
-        // TODO REL-2: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO REL-2: removePlayer");
+        return players.remove(player);
     }
 
     public List<Player> getPlayers() {

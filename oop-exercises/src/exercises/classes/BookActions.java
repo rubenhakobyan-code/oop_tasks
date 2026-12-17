@@ -18,7 +18,7 @@ public final class BookActions {
      * Արգելվում է new Book(...)։
      */
     public static Book rename(Book book, String newTitle) {
-        // TODO CLS-4: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CLS-4: rename");
+        book.setTitle(newTitle);
+        return book;
     }
 }

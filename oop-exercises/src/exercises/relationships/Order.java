@@ -30,8 +30,8 @@ public class Order {
      * Օրինակ.  order.addLine("Tea", 2, 500); order.getLines().size() -> 1
      */
     public void addLine(String product, int quantity, long unitPriceCents) {
-        // TODO REL-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO REL-3: addLine");
+        OrderLine line = new OrderLine(product, quantity, unitPriceCents);
+        lines.add(line);
     }
 
     /**
@@ -42,8 +42,11 @@ public class Order {
      * Օրինակ.  Tea 2 x 500 + Milk 1 x 300 -> 1300
      */
     public long totalCents() {
-        // TODO REL-4: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO REL-4: totalCents");
+        long total = 0;
+        for (OrderLine line : lines) {
+            total += line.totalCents();
+        }
+        return total;
     }
 
     public List<OrderLine> getLines() {

@@ -40,8 +40,7 @@ public class Person {
      * Հուշում. նայիր shallowCopy()-ին. տարբերությունը մեկ բառ է. city-ի փոխարեն օգտագործիր city.copy()։
      */
     public Person deepCopy() {
-        // TODO CPY-2: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CPY-2: Person.deepCopy");
+        return new Person(name, city.copy());
     }
 
     @Override

@@ -23,7 +23,10 @@ public final class ShapeCalculator {
      * Օրինակ.  totalArea([Square(2), Rectangle(3, 4)]) -> 16.0
      */
     public static double totalArea(List<Shape> shapes) {
-        // TODO INT-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO INT-3: totalArea");
+        double total = 0.0;
+        for (Shape shape : shapes) {
+            total += shape.area();
+        }
+        return total;
     }
 }

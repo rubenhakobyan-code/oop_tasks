@@ -22,8 +22,10 @@ public class Book {
      * Օրինակ.  new Book("Java", "Gosling", 400)  -> getTitle() = "Java", getPages() = 400
      */
     public Book(String title, String author, int pages) {
-        // TODO CLS-1: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CLS-1: Book constructor");
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        createdCount++;
     }
 
     /**
@@ -31,8 +33,7 @@ public class Book {
      * Օրինակ.  300 էջ -> true, 299 էջ -> false
      */
     public boolean isLong() {
-        // TODO CLS-2: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CLS-2: isLong");
+        return pages >= LONG_BOOK_PAGES;
     }
 
     /**
@@ -42,8 +43,7 @@ public class Book {
      */
     @Override
     public String toString() {
-        // TODO CLS-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CLS-3: toString");
+        return title + " by " + author + " (" + pages + " pages)";
     }
 
     public String getTitle() {

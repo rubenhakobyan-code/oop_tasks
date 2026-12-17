@@ -17,30 +17,25 @@ public class Van extends Vehicle {
 
     @Override
     public String getVehicleDetails() {
-        // TODO:
-        // Return van information as text.
-        // Include brand, model, status, and cargo capacity.
-        return "";
+        return "Van: " + getBrand() + " " + getModel()
+                + " | Status: " + getStatus()
+                + " | Cargo: " + cargoCapacity + " m3";
     }
 
     @Override
     public double calculateRentalPrice(int days) {
-        // TODO:
-        // Calculate rental price for a van.
-        // Add 15% to the base price.
-        return 0;
+        double basePrice = getPricePerDay() * days;
+        return basePrice + basePrice * 0.15;
     }
 
     @Override
     public void rent() {
-        // TODO:
-        // Change the van status when it is rented.
+        setStatus(VehicleStatus.RENTED);
     }
 
     @Override
     public void returnVehicle() {
-        // TODO:
-        // Change the van status when it is returned.
+        setStatus(VehicleStatus.AVAILABLE);
     }
 }
 

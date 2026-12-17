@@ -18,7 +18,11 @@ public final class CopyTools {
      * Այս մեթոդը ՉԻ ՓՈՓՈԽՈՒՄ original-ը։
      */
     public static boolean copyIsIndependent(Person original) {
-        // TODO CPY-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO CPY-3: copyIsIndependent");
+        Person copy = original.deepCopy();
+        String originalCityName = original.getCity().getName();
+
+        copy.getCity().setName("Changed City");
+
+        return originalCityName.equals(original.getCity().getName());
     }
 }

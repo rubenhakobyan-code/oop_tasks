@@ -23,7 +23,13 @@ public final class Zoo {
      * Օրինակ.  chorus([Dog, Cat, Duck]) -> "Woof, Meow, Quack"
      */
     public static String chorus(List<Animal> animals) {
-        // TODO POL-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO POL-3: chorus");
+        StringBuilder result = new StringBuilder();
+        for (Animal animal : animals) {
+            if (result.length() > 0) {
+                result.append(", ");
+            }
+            result.append(animal.sound());
+        }
+        return result.toString();
     }
 }

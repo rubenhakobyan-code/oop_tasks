@@ -24,7 +24,9 @@ public final class NullSafeComparison {
      *             safeEquals("Java", "Java") -> true   safeEquals("Java", "java") -> false
      */
     public static boolean safeEquals(String a, String b) {
-        // TODO STR-1: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO STR-1: safeEquals");
+        if (a == null || b == null) {
+            return a == b;
+        }
+        return a.equals(b);
     }
 }

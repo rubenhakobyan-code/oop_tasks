@@ -1,5 +1,7 @@
 package exercises.equality;
 
+import java.util.Set;
+import java.util.HashSet;
 import java.util.Collection;
 
 /**
@@ -21,7 +23,10 @@ public final class ProductCatalog {
      * Օրինակ.  [p1, p2, p1, p3, p3] -> 3
      */
     public static int countDistinct(Collection<Product> products) {
-        // TODO EQL-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO EQL-3: countDistinct");
+        Set<Product> unique = new HashSet<>();
+        for (Product product : products) {
+            unique.add(product);
+        }
+        return unique.size();
     }
 }

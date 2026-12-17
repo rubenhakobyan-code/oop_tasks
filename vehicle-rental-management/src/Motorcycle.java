@@ -17,30 +17,25 @@ public class Motorcycle extends Vehicle {
 
     @Override
     public String getVehicleDetails() {
-        // TODO:
-        // Return motorcycle information as text.
-        // Include brand, model, status, and engine capacity.
-        return "";
+        return "Motorcycle: " + getBrand() + " " + getModel()
+                + " | Status: " + getStatus()
+                + " | Engine: " + engineCapacity + " cc";
     }
 
     @Override
     public double calculateRentalPrice(int days) {
-        // TODO:
-        // Calculate rental price for a motorcycle.
-        // Apply a 10% discount.
-        return 0;
+        double basePrice = getPricePerDay() * days;
+        return basePrice - basePrice * 0.10;
     }
 
     @Override
     public void rent() {
-        // TODO:
-        // Change the motorcycle status when it is rented.
+        setStatus(VehicleStatus.RENTED);
     }
 
     @Override
     public void returnVehicle() {
-        // TODO:
-        // Change the motorcycle status when it is returned.
+        setStatus(VehicleStatus.AVAILABLE);
     }
 }
 

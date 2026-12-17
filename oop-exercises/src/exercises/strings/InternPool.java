@@ -18,7 +18,6 @@ public final class InternPool {
      *          (իսկ առանց canonical-ի՝ new String("java") == "java" -> false)
      */
     public static String canonical(String text) {
-        // TODO STR-4: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO STR-4: canonical");
+        return text.intern();
     }
 }
